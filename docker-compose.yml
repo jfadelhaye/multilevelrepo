@@ -1,7 +1,6 @@
 services:
   app:
     image: alpine
-    volumes:
-      - ./config/app.conf:/etc/app.conf
-      - ./data:/data
-    command: sh -c "cat /etc/app.conf && ls /data && sleep 3600"
+    env_file:
+      - ./config/app.env
+    command: sh -c "printenv SETTING && sleep 3600"
